@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alycha Apriliani — Ruang Digital & Catatan Belajar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#F0F9FF',
+                            100: '#E0F2FE',
+                            200: '#BAE6FD',
+                            400: '#38BDF8',
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                            700: '#0369A1',
+                        }
+                    },
+                    boxShadow: {
+                        'soft-blue': '0 10px 25px -5px rgba(14, 165, 233, 0.25), 0 8px 10px -6px rgba(14, 165, 233, 0.15)',
+                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.04)',
+                        'card-hover': '0 12px 30px -4px rgba(14, 165, 233, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 antialiased selection:bg-brand-100 selection:text-brand-700 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-slate-100 transition-all">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- Logo Kiri -->
+            <button onclick="switchPage('beranda')" class="font-display text-2xl font-extrabold tracking-tight text-brand-500 hover:text-brand-600 transition-colors focus:outline-none">
+                Alycha.
+            </button>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden md:flex items-center gap-8">
+                <button onclick="switchPage('tentang')" id="nav-tentang" class="nav-link text-[15px] font-medium text-slate-600 hover:text-brand-500 transition-colors py-2">
+                    Tentang
+                </button>
+                <button onclick="switchPage('karya')" id="nav-karya" class="nav-link text-[15px] font-medium text-slate-600 hover:text-brand-500 transition-colors py-2">
+                    Karya
+                </button>
+                <button onclick="switchPage('learning-subject')" id="nav-learning-subject" class="nav-link text-[15px] font-medium text-slate-600 hover:text-brand-500 transition-colors py-2 flex items-center gap-1.5">
+                    <span>Learning Subject</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-600 border border-brand-100">Baru</span>
+                </button>
+                <button onclick="switchPage('kontak')" id="nav-kontak" class="nav-link text-[15px] font-medium text-slate-600 hover:text-brand-500 transition-colors py-2">
+                    Kontak
+                </button>
+            </nav>
+
+            <!-- Tombol Menu Mobile -->
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+                <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+            </button>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-100 px-5 pt-2 pb-6 space-y-2 shadow-lg">
+            <button onclick="switchPage('beranda'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">
+                Beranda
+            </button>
+            <button onclick="switchPage('tentang'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">
+                Tentang
+            </button>
+            <button onclick="switchPage('karya'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">
+                Karya
+            </button>
+            <button onclick="switchPage('learning-subject'); toggleMobileMenu();" class="flex items-center justify-between w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">
+                <span>Learning Subject</span>
+                <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-700">8 Matkul</span>
+            </button>
+            <button onclick="switchPage('kontak'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">
+                Kontak
+            </button>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow">
+
+        <!-- ========================================================= -->
+        <!-- 1. HERO SECTION (BERANDA)                                 -->
+        <!-- ========================================================= -->
+        <section id="page-beranda" class="page-section min-h-[calc(100vh-5rem)] flex flex-col items-center justify-center px-5 sm:px-8 py-16 text-center bg-gradient-to-b from-[#F4FAFF] via-[#F8FAFC] to-[#F8FAFC]">
+            <div class="max-w-3xl mx-auto">
+                <!-- Badge Pill Biru Muda -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-100/80 text-brand-600 text-xs sm:text-sm font-medium mb-8 border border-brand-200/50">
+                    <span>Selamat datang di ruang digital saya</span>
+                </div>
+
+                <!-- Judul Besar -->
+                <h1 class="font-display text-4xl sm:text-5xl md:text-[56px] font-extrabold tracking-tight text-slate-900 leading-[1.15] mb-6">
+                    Halo, saya <span class="text-brand-500">Alycha Apriliani</span>
+                </h1>
+
+                <!-- Subjudul -->
+                <p class="text-base sm:text-lg text-slate-500 leading-relaxed max-w-2xl mx-auto mb-10 font-normal">
+                    Saya sedang membangun personal website untuk berbagi cerita, catatan belajar, serta berbagai karya dan proyek yang saya kerjakan.
+                </p>
+
+                <!-- Tombol CTA -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                    <button onclick="switchPage('karya')" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-semibold text-sm sm:text-[15px] shadow-soft-blue transition-all duration-200 hover:-translate-y-0.5">
+                        Lihat Karya
+                    </button>
+                    <button onclick="switchPage('learning-subject')" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200/80 font-semibold text-sm sm:text-[15px] transition-all duration-200 inline-flex items-center justify-center gap-2">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>Learning Subject</span>
+                    </button>
+                    <button onclick="switchPage('kontak')" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-brand-600 border border-slate-200 font-semibold text-sm sm:text-[15px] shadow-card transition-all duration-200">
+                        Hubungi Saya
+                    </button>
+                </div>
+
+                <!-- Highlight Quick Access Card untuk Learning Subject -->
+                <div class="mt-16 pt-10 border-t border-slate-200/70 max-w-2xl mx-auto">
+                    <div onclick="switchPage('learning-subject')" class="cursor-pointer group bg-white p-5 rounded-2xl border border-slate-200/80 shadow-card hover:shadow-card-hover hover:border-brand-300 transition-all text-left flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0 group-hover:bg-brand-500 group-hover:text-white transition-colors">
+                                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold uppercase tracking-wider text-brand-600 mb-0.5">Arsip Catatan Kuliah</div>
+                                <h2 class="font-display font-bold text-slate-900 text-base group-hover:text-brand-600 transition-colors">Learning Subject (8 Mata Kuliah)</h2>
+                                <p class="text-xs sm:text-sm text-slate-500">Perilaku Konsumen, Strategik, Keuangan, Statistik & AI, Manajemen Perubahan, SIM & Rantai Pasok</p>
+                            </div>
+                        </div>
+                        <div class="w-9 h-9 rounded-full bg-slate-50 group-hover:bg-brand-50 text-slate-400 group-hover:text-brand-600 flex items-center justify-center shrink-0 transition-colors">
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. LAMAN TENTANG                                          -->
+        <!-- ========================================================= -->
+        <section id="page-tentang" class="page-section hidden max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+            <div class="mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-brand-100 text-brand-600 text-xs font-semibold mb-3">Profil Singkat</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Tentang Saya</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Kartu Profil Utama -->
+                <div class="lg:col-span-7 bg-white p-7 sm:p-9 rounded-2xl border border-slate-200/80 shadow-card space-y-5">
+                    <div class="flex items-center gap-4 pb-4 border-b border-slate-100">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-400 to-brand-600 text-white font-display font-bold text-2xl flex items-center justify-center shadow-soft-blue">
+                            AA
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-slate-900">Alycha Apriliani</h3>
+                            <p class="text-sm text-brand-600 font-medium">Mahasiswa & Pembelajar Bisnis Digital</p>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-600 leading-relaxed text-[15px]">
+                        Halo! Saya <strong class="text-slate-800 font-semibold">Alycha Apriliani</strong>. Ruang digital ini saya rancang sebagai dokumentasi perjalanan belajar, tempat menyimpan rangkuman mata kuliah secara terstruktur, sekaligus etalase karya dan proyek yang sedang maupun telah saya kerjakan.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed text-[15px]">
+                        Saat ini saya mendalami perpaduan antara ilmu <strong class="text-slate-800 font-semibold">Manajemen Bisnis & Perubahan</strong> (Perilaku Konsumen, Manajemen Strategik, Manajemen Keuangan, Manajemen Perubahan), <strong class="text-slate-800 font-semibold">Statistik, Analitika Data & AI</strong>, serta <strong class="text-slate-800 font-semibold">Sistem Informasi & Operasi Rantai Pasok</strong>.
+                    </p>
+
+                    <div class="pt-3 flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-medium text-slate-700">Perilaku Konsumen</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-medium text-slate-700">Manajemen Strategik</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-medium text-slate-700">Manajemen Keuangan</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-medium text-slate-700">Statistik & Analitika Data</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-medium text-slate-700">Business Analytics & AI</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-medium text-slate-700">Manajemen Perubahan</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-medium text-slate-700">Sistem Informasi Manajemen</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-medium text-slate-700">Manajemen Rantai Pasok</span>
+                    </div>
+                </div>
+
+                <!-- Kartu Fokus & Aktivitas -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-card">
+                        <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4">
+                            <i data-lucide="notebook-pen" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-slate-900 text-base mb-1.5">Catatan Kuliah Terstruktur</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-4">
+                            Merangkum 8 mata kuliah inti bisnis, analitika data, sistem informasi, dan operasional dalam format ringkas di laman Learning Subject.
+                        </p>
+                        <button onclick="switchPage('learning-subject')" class="text-sm font-semibold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1.5">
+                            <span>Jelajahi 8 Mata Kuliah</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-card">
+                        <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4">
+                            <i data-lucide="folder-kanban" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-slate-900 text-base mb-1.5">Eksplorasi Karya & Analitika</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-4">
+                            Mengembangkan proyek analisis perilaku konsumen, pemodelan keuangan, hingga dashboard visualisasi data bisnis.
+                        </p>
+                        <button onclick="switchPage('karya')" class="text-sm font-semibold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1.5">
+                            <span>Lihat Daftar Karya</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. LAMAN KARYA                                            -->
+        <!-- ========================================================= -->
+        <section id="page-karya" class="page-section hidden max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-brand-100 text-brand-600 text-xs font-semibold mb-3">Portofolio</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Karya & Proyek</h2>
+                    <p class="text-slate-500 text-sm sm:text-base mt-2 max-w-xl">
+                        Beberapa proyek pembelajaran, analisis studi kasus bisnis, dan eksplorasi visualisasi data yang pernah saya kerjakan.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Karya 1 -->
+                <article class="bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col justify-between p-6">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-600 text-xs font-semibold">Studi Kasus</span>
+                            <span class="text-xs text-slate-400 font-medium">2026</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 mb-2">Analisis Keputusan Pembelian Gen-Z</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">
+                            Riset mini mengenai pengaruh ulasan media sosial dan faktor psikologis terhadap keputusan pembelian produk lokal pada mahasiswa.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-medium text-slate-400">Perilaku Konsumen</span>
+                        <button onclick="showToast('Detail proyek Analisis Perilaku Konsumen sedang disiapkan.')" class="text-sm font-semibold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1">
+                            <span>Detail</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Karya 2 -->
+                <article class="bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col justify-between p-6">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-600 text-xs font-semibold">Data & BI</span>
+                            <span class="text-xs text-slate-400 font-medium">2026</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 mb-2">Dashboard Visualisasi Data Penjualan Ritel</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">
+                            Perancangan dashboard interaktif berbasis prinsip data storytelling untuk memantau tren penjualan, margin laba, dan segmentasi pelanggan.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-medium text-slate-400">Analitika Bisnis & Visualisasi</span>
+                        <button onclick="showToast('Pratinjau Dashboard Visualisasi Data akan segera tersedia.')" class="text-sm font-semibold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1">
+                            <span>Detail</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Karya 3 -->
+                <article class="bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col justify-between p-6">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-600 text-xs font-semibold">Strategi & Keuangan</span>
+                            <span class="text-xs text-slate-400 font-medium">2025</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 mb-2">Valuasi Kelayakan Ekspansi & SWOT UMKM</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">
+                            Analisis kelayakan investasi menggunakan NPV dan IRR yang dipadukan dengan pemetaan strategi kompetitif Porter's Five Forces.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-medium text-slate-400">Manajemen Keuangan & Strategik</span>
+                        <button onclick="showToast('Dokumen studi kasus Strategi & Keuangan sedang difinalisasi.')" class="text-sm font-semibold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1">
+                            <span>Detail</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. LAMAN UTAMA: LEARNING SUBJECT                          -->
+        <!-- ========================================================= -->
+        <section id="page-learning-subject" class="page-section hidden max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+            <!-- Header Laman Learning Subject -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-100 text-brand-600 text-xs font-semibold mb-3">
+                        <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+                        <span>Arsip Catatan Kuliah Bisnis & Analitika</span>
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                        Learning Subject
+                    </h2>
+                    <p class="text-slate-500 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+                        Kumpulan mata kuliah, rangkuman materi akademis, serta catatan penting yang saya pelajari di bidang manajemen bisnis, statistik, dan kecerdasan buatan.
+                    </p>
+                </div>
+
+                <!-- Tombol Aksi: Reset Default & Tambah Mata Kuliah Baru -->
+                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <button onclick="resetToDefaultSubjects()" title="Kembalikan daftar mata kuliah ke pengaturan awal" class="px-4 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 font-medium text-xs sm:text-sm transition-all inline-flex items-center gap-1.5">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4 text-slate-400"></i>
+                        <span>Reset Default</span>
+                    </button>
+                    <button onclick="openAddSubjectModal()" class="px-5 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-semibold text-xs sm:text-sm shadow-soft-blue transition-all inline-flex items-center gap-2">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>Tambah Mata Kuliah</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bar Pencarian Real-time, Filter Kategori & Statistik -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-card mb-8 space-y-4">
+                <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+                    <!-- Search Input -->
+                    <div class="relative flex-grow max-w-lg">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="subject-search" oninput="renderSubjects()" placeholder="Cari mata kuliah atau topik materi (misal: Porter, NPV, ANOVA, AI)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-brand-500 transition-colors">
+                    </div>
+
+                    <!-- Filter Kategori Pills -->
+                    <div class="flex flex-wrap items-center gap-2" id="category-filter-group">
+                        <button onclick="setCategoryFilter('all')" data-filter="all" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-500 text-white transition-all">
+                            Semua (<span id="count-all">8</span>)
+                        </button>
+                        <button onclick="setCategoryFilter('Manajemen & Bisnis')" data-filter="Manajemen & Bisnis" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-brand-50 hover:text-brand-600 transition-all">
+                            Manajemen & Bisnis (<span id="count-manajemen">4</span>)
+                        </button>
+                        <button onclick="setCategoryFilter('Data & AI')" data-filter="Data & AI" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-brand-50 hover:text-brand-600 transition-all">
+                            Data & AI (<span id="count-data">2</span>)
+                        </button>
+                        <button onclick="setCategoryFilter('Sistem & Operasi')" data-filter="Sistem & Operasi" class="filter-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-brand-50 hover:text-brand-600 transition-all">
+                            Sistem & Operasi (<span id="count-sistem">2</span>)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Baris Statistik Ringkas -->
+                <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                    <div class="flex items-center gap-4">
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+                            Menampilkan <strong id="total-subjects-count" class="text-slate-800">8</strong> Mata Kuliah
+                        </span>
+                        <span class="text-slate-300">|</span>
+                        <span class="flex items-center gap-1.5">
+                            Total <strong id="total-notes-count" class="text-slate-800">32</strong> Topik Catatan Materi
+                        </span>
+                    </div>
+                    <span class="text-slate-400 hidden sm:inline">Klik pada kartu mata kuliah untuk membaca atau menambah rangkuman</span>
+                </div>
+            </div>
+
+            <!-- Grid Daftar Mata Kuliah (Dirender Dinamis) -->
+            <div id="subjects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Diisi oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 5. LAMAN KONTAK                                           -->
+        <!-- ========================================================= -->
+        <section id="page-kontak" class="page-section hidden max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+            <div class="mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-brand-100 text-brand-600 text-xs font-semibold mb-3">Terhubung</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Hubungi Saya</h2>
+                <p class="text-slate-500 text-sm sm:text-base mt-2 max-w-xl">
+                    Ingin berdiskusi mengenai catatan kuliah, kolaborasi proyek, atau sekadar menyapa? Silakan kirim pesan di bawah ini.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Info Kontak & Tautan -->
+                <div class="lg:col-span-5 space-y-4">
+                    <a href="https://github.com/alychaapriliani" target="_blank" rel="noopener noreferrer" class="block bg-white p-5 rounded-2xl border border-slate-200/80 shadow-card hover:border-brand-300 transition-all group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+                                <i data-lucide="github" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-medium text-slate-400">GitHub</div>
+                                <div class="font-semibold text-slate-800 group-hover:text-brand-600 transition-colors">@alychaapriliani</div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-card">
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-medium text-slate-400">Email</div>
+                                <div class="font-semibold text-slate-800">alycha.apriliani@email.com</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-card">
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-medium text-slate-400">Lokasi</div>
+                                <div class="font-semibold text-slate-800">Jakarta, Indonesia</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulir Pesan -->
+                <div class="lg:col-span-7 bg-white p-7 sm:p-8 rounded-2xl border border-slate-200/80 shadow-card">
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap</label>
+                                <input type="text" required placeholder="Masukkan nama Anda" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:bg-white focus:border-brand-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Alamat Email</label>
+                                <input type="email" required placeholder="nama@email.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:bg-white focus:border-brand-500 transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Topik / Subjek</label>
+                            <input type="text" required placeholder="Contoh: Diskusi materi Perilaku Konsumen" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:bg-white focus:border-brand-500 transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pesan</label>
+                            <textarea rows="4" required placeholder="Tulis pesan Anda di sini..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:bg-white focus:border-brand-500 transition-colors resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-semibold text-sm shadow-soft-blue transition-all inline-flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Kirim Pesan</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 py-8 px-5 sm:px-8 mt-auto">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-extrabold text-brand-500 text-base">Alycha.</span>
+                <span>— Ruang Digital & Catatan Belajar</span>
+            </div>
+            <p class="text-xs text-slate-400">© 2026 Alycha Apriliani. Dibuat dengan penuh semangat belajar.</p>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: DETAIL & CATATAN MATA KULIAH                     -->
+    <!-- ========================================================= -->
+    <div id="subject-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-900/40 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-3xl max-h-[90vh] rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-6 py-5 border-b border-slate-100 flex items-start justify-between gap-4 bg-slate-50/60">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1.5">
+                        <span id="modal-subject-code" class="px-2.5 py-0.5 rounded-lg bg-brand-100 text-brand-700 font-display font-bold text-xs">01</span>
+                        <span id="modal-subject-semester" class="text-xs font-medium text-slate-500">Mata Kuliah Aktif</span>
+                    </div>
+                    <h3 id="modal-subject-title" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Perilaku Konsumen</h3>
+                </div>
+                <button onclick="closeSubjectDetailModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-6 overflow-y-auto space-y-6 flex-grow">
+                <!-- Deskripsi Mata Kuliah -->
+                <div class="bg-brand-50/60 border border-brand-100 rounded-xl p-4">
+                    <p id="modal-subject-desc" class="text-sm text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <!-- Header Daftar Catatan + Tombol Tambah Catatan -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <h4 class="font-display font-bold text-slate-900 text-base flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4 text-brand-500"></i>
+                        <span>Daftar Catatan & Rangkuman Materi</span>
+                    </h4>
+                    <button onclick="toggleNewNoteForm()" class="px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-600 font-semibold text-xs transition-colors inline-flex items-center gap-1.5 self-start sm:self-auto">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>+ Tambah Catatan Baru</span>
+                    </button>
+                </div>
+
+                <!-- Form Tambah Catatan Baru (Tersembunyi secara default) -->
+                <form id="new-note-form" onsubmit="handleAddNote(event)" class="hidden bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                    <div class="text-xs font-bold text-slate-700 uppercase tracking-wider">Tambah Catatan Pertemuan Baru</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <input type="text" id="note-week-input" required placeholder="Contoh: Materi 05" class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-brand-500">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <input type="text" id="note-title-input" required placeholder="Judul Topik Materi..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-brand-500">
+                        </div>
+                    </div>
+                    <div>
+                        <textarea id="note-summary-input" rows="3" required placeholder="Tulis poin-poin rangkuman materi kuliah..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-brand-500 resize-none"></textarea>
+                    </div>
+                    <div class="flex items-center justify-end gap-2">
+                        <button type="button" onclick="toggleNewNoteForm()" class="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-200/70">Batal</button>
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-semibold">Simpan Catatan</button>
+                    </div>
+                </form>
+
+                <!-- Daftar Materi/Catatan -->
+                <div id="modal-notes-list" class="space-y-3">
+                    <!-- Dirender oleh JS -->
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 border-t border-slate-100 bg-slate-50/60 flex items-center justify-between">
+                <button id="delete-subject-btn" onclick="deleteCurrentSubject()" class="text-xs font-medium text-rose-500 hover:text-rose-600 hidden items-center gap-1">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    <span>Hapus Mata Kuliah Ini</span>
+                </button>
+                <div class="ml-auto">
+                    <button onclick="closeSubjectDetailModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2: TAMBAH MATA KULIAH BARU                          -->
+    <!-- ========================================================= -->
+    <div id="add-subject-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-lg rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
+            <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="font-display text-lg font-extrabold text-slate-900">Tambah Mata Kuliah Baru</h3>
+                <button onclick="closeAddSubjectModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAddSubject(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Mata Kuliah *</label>
+                    <input type="text" id="subject-name-input" required placeholder="Contoh: Manajemen Pemasaran / Riset Operasi" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:bg-white focus:border-brand-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kelompok Kategori *</label>
+                    <select id="subject-group-input" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 focus:outline-none focus:bg-white focus:border-brand-500">
+                        <option value="Manajemen & Bisnis">Manajemen & Bisnis</option>
+                        <option value="Data & AI">Data & AI</option>
+                        <option value="Sistem & Operasi">Sistem & Operasi</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Label Sub-Kategori / Keterangan</label>
+                    <input type="text" id="subject-category-input" placeholder="Contoh: Mata Kuliah Wajib • Semester 5" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:bg-white focus:border-brand-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Deskripsi Singkat *</label>
+                    <textarea id="subject-desc-input" rows="3" required placeholder="Tuliskan gambaran singkat mengenai apa yang dipelajari dalam mata kuliah ini..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:bg-white focus:border-brand-500 resize-none"></textarea>
+                </div>
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeAddSubjectModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Batal</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold shadow-soft-blue">Simpan Mata Kuliah</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-400 shrink-0"></i>
+        <span id="toast-message">Berhasil disimpan!</span>
+    </div>
+
+    <script>
+        // =====================================================================
+        // DATA AWAL 8 MATA KULIAH UTAMA (LEARNING SUBJECT)
+        // =====================================================================
+        const STORAGE_KEY = 'alycha_subjects_v3';
+
+        const defaultSubjects = [
+            {
+                id: 'perilaku-konsumen',
+                isDefault: true,
+                icon: 'users',
+                group: 'Manajemen & Bisnis',
+                title: 'Perilaku Konsumen',
+                category: 'Manajemen & Bisnis • Pemasaran',
+                description: 'Mempelajari proses psikologis, sosial, dan budaya yang memengaruhi konsumen dalam memilih, membeli, menggunakan, serta mengevaluasi produk dan jasa.',
+                notes: [
+                    {
+                        id: 'pk-1',
+                        week: 'Materi 01',
+                        date: '10 Sep 2026',
+                        title: 'Pengantar Perilaku Konsumen',
+                        summary: 'Memahami ruang lingkup perilaku konsumen sebagai studi mengenai proses yang dilalui individu atau kelompok untuk memuaskan kebutuhan serta dampaknya terhadap perumusan strategi pemasaran.'
+                    },
+                    {
+                        id: 'pk-2',
+                        week: 'Materi 02',
+                        date: '17 Sep 2026',
+                        title: 'Persepsi & Motivasi Konsumen',
+                        summary: 'Mengkaji teori hirarki kebutuhan Maslow, motivasi hedonis vs utilitarian, serta tahapan pemrosesan informasi konsumen mulai dari eksposur, atensi, hingga interpretasi stimulus merek.'
+                    },
+                    {
+                        id: 'pk-3',
+                        week: 'Materi 03',
+                        date: '24 Sep 2026',
+                        title: 'Proses Pengambilan Keputusan Pembelian',
+                        summary: 'Analisis lima tahapan keputusan konsumen: pengenalan masalah/kebutuhan, pencarian informasi internal & eksternal, evaluasi alternatif, keputusan pembelian, dan perilaku pasca-pembelian.'
+                    },
+                    {
+                        id: 'pk-4',
+                        week: 'Materi 04',
+                        date: '01 Okt 2026',
+                        title: 'Pengaruh Budaya, Sosial & Kelompok Referensi',
+                        summary: 'Peran nilai budaya, sub-budaya, kelas sosial, dinamika keluarga, serta pengaruh kelompok referensi dan opinion leader di era digital terhadap preferensi konsumen.'
+                    }
+                ]
+            },
+            {
+                id: 'manajemen-strategik',
+                isDefault: true,
+                icon: 'compass',
+                group: 'Manajemen & Bisnis',
+                title: 'Manajemen Strategik',
+                category: 'Manajemen & Bisnis • Strategi Korporat',
+                description: 'Membahas perumusan, implementasi, dan evaluasi keputusan lintas fungsi yang memungkinkan organisasi mencapai keunggulan bersaing berkelanjutan.',
+                notes: [
+                    {
+                        id: 'ms-1',
+                        week: 'Materi 01',
+                        date: '11 Sep 2026',
+                        title: "Analisis Lingkungan Eksternal (PESTEL & Porter's Five Forces)",
+                        summary: 'Pemindaian faktor makroekonomi (Politik, Ekonomi, Sosial, Teknologi, Ekologi, Legal) serta analisis lima kekuatan persaingan industri Porter untuk mengukur daya tarik dan profitabilitas industri.'
+                    },
+                    {
+                        id: 'ms-2',
+                        week: 'Materi 02',
+                        date: '18 Sep 2026',
+                        title: 'Analisis Internal & VRIO Framework',
+                        summary: 'Pendekatan Resource-Based View (RBV) untuk mengidentifikasi kompetensi inti perusahaan menggunakan kerangka VRIO (Valuable, Rare, Inimitable, Organized) guna membangun keunggulan kompetitif.'
+                    },
+                    {
+                        id: 'ms-3',
+                        week: 'Materi 03',
+                        date: '25 Sep 2026',
+                        title: 'Strategi Tingkat Bisnis & Korporat',
+                        summary: 'Strategi generik Porter (Cost Leadership, Differentiation, Focus) pada tingkat unit bisnis serta strategi diversifikasi, integrasi vertikal, aliansi strategis, dan merger/akuisisi di tingkat korporat.'
+                    },
+                    {
+                        id: 'ms-4',
+                        week: 'Materi 04',
+                        date: '02 Okt 2026',
+                        title: 'Implementasi Strategi & Balanced Scorecard',
+                        summary: 'Penerjemahan strategi ke dalam eksekusi operasional melalui penyelarasan struktur organisasi, budaya perusahaan, dan pengukuran kinerja komprehensif berbasis empat perspektif Balanced Scorecard.'
+                    }
+                ]
+            },
+            {
+                id: 'manajemen-keuangan',
+                isDefault: true,
+                icon: 'landmark',
+                group: 'Manajemen & Bisnis',
+                title: 'Manajemen Keuangan',
+                category: 'Manajemen & Bisnis • Keuangan Korporat',
+                description: 'Mempelajari prinsip pengelolaan dana perusahaan yang mencakup keputusan investasi, pendanaan, serta manajemen modal kerja untuk memaksimalkan nilai perusahaan.',
+                notes: [
+                    {
+                        id: 'mk-1',
+                        week: 'Materi 01',
+                        date: '12 Sep 2026',
+                        title: 'Nilai Waktu Uang (Time Value of Money)',
+                        summary: 'Konsep fundamental bahwa sejumlah uang saat ini lebih bernilai dibandingkan jumlah yang sama di masa depan; perhitungan Future Value (FV), Present Value (PV), anuitas, dan tingkat bunga efektif.'
+                    },
+                    {
+                        id: 'mk-2',
+                        week: 'Materi 02',
+                        date: '19 Sep 2026',
+                        title: 'Analisis Laporan Keuangan & Rasio',
+                        summary: 'Evaluasi kesehatan finansial perusahaan melalui rasio likuiditas (Current Ratio), solvabilitas/leverage (DER), aktivitas, profitabilitas (ROA, ROE, NPM), serta analisis DuPont.'
+                    },
+                    {
+                        id: 'mk-3',
+                        week: 'Materi 03',
+                        date: '26 Sep 2026',
+                        title: 'Penganggaran Modal (NPV, IRR, Payback Period)',
+                        summary: 'Metode penilaian kelayakan proyek investasi jangka panjang menggunakan Net Present Value (NPV), Internal Rate of Return (IRR), Profitability Index (PI), dan Discounted Payback Period.'
+                    },
+                    {
+                        id: 'mk-4',
+                        week: 'Materi 04',
+                        date: '03 Okt 2026',
+                        title: 'Manajemen Modal Kerja & Struktur Modal',
+                        summary: 'Pengelolaan kas, piutang, dan persediaan jangka pendek serta penentuan komposisi optimal antara utang dan ekuitas (WACC) guna menekan biaya modal perusahaan.'
+                    }
+                ]
+            },
+            {
+                id: 'statistik-bisnis-analitika-data',
+                isDefault: true,
+                icon: 'bar-chart-3',
+                group: 'Data & AI',
+                title: 'Statistik Bisnis dan Analitika Data',
+                category: 'Data & AI • Kuantitatif Bisnis',
+                description: 'Penerapan metode statistik deskriptif maupun inferensial untuk mengolah data empiris, menguji asumsi bisnis, dan mendukung pengambilan keputusan yang akurat.',
+                notes: [
+                    {
+                        id: 'sb-1',
+                        week: 'Materi 01',
+                        date: '14 Sep 2026',
+                        title: 'Statistika Deskriptif & Distribusi Probabilitas',
+                        summary: 'Ukuran pemusatan (mean, median, modus) dan penyebaran data (varians, standar deviasi, IQR), serta pemahaman distribusi normal, binomial, dan Poisson dalam konteks operasional bisnis.'
+                    },
+                    {
+                        id: 'sb-2',
+                        week: 'Materi 02',
+                        date: '21 Sep 2026',
+                        title: 'Pengujian Hipotesis & Analisis Varians (ANOVA)',
+                        summary: 'Perumusan hipotesis nol dan alternatif, kesalahan Tipe I & II, p-value, uji-t satu/dua sampel, serta One-Way dan Two-Way ANOVA untuk membandingkan rata-rata antar kelompok perlakuan.'
+                    },
+                    {
+                        id: 'sb-3',
+                        week: 'Materi 03',
+                        date: '28 Sep 2026',
+                        title: 'Analisis Regresi Linear Sederhana & Berganda',
+                        summary: 'Pemodelan hubungan antara variabel independen dan dependen, interpretasi koefisien regresi, koefisien determinasi (R²), serta uji asumsi klasik (multikolinearitas, heteroskedastisitas).'
+                    },
+                    {
+                        id: 'sb-4',
+                        week: 'Materi 04',
+                        date: '05 Okt 2026',
+                        title: 'Peramalan Deret Waktu (Time Series Forecasting)',
+                        summary: 'Dekomposisi komponen tren, musiman, dan siklus; penerapan metode Moving Average, Exponential Smoothing, dan evaluasi akurasi peramalan (MAD, MSE, MAPE) untuk proyeksi penjualan.'
+                    }
+                ]
+            },
+            {
+                id: 'analitika-bisnis-ai-visualisasi',
+                isDefault: true,
+                icon: 'sparkles',
+                group: 'Data & AI',
+                title: 'Analitika Bisnis, Artificial Intelligence dan Visualisasi Data',
+                category: 'Data & AI • Business Intelligence',
+                description: 'Eksplorasi transformasi data mentah menjadi wawasan strategis menggunakan visualisasi data interaktif, machine learning, dan kecerdasan buatan generatif.',
+                notes: [
+                    {
+                        id: 'ai-1',
+                        week: 'Materi 01',
+                        date: '15 Sep 2026',
+                        title: 'Dasar Machine Learning dalam Bisnis',
+                        summary: 'Konsep Supervised vs Unsupervised Learning dalam kasus bisnis nyata seperti prediksi churn pelanggan (klasifikasi), estimasi permintaan (regresi), dan segmentasi pasar (clustering).'
+                    },
+                    {
+                        id: 'ai-2',
+                        week: 'Materi 02',
+                        date: '22 Sep 2026',
+                        title: 'Prinsip Desain Dashboard & Storytelling Data',
+                        summary: 'Pemilihan jenis grafik yang tepat sesuai tujuan perbandingan atau distribusi, penerapan hierarki visual, penggunaan warna yang aksesibel, serta kerangka narasi data untuk pemangku kepentingan.'
+                    },
+                    {
+                        id: 'ai-3',
+                        week: 'Materi 03',
+                        date: '29 Sep 2026',
+                        title: 'Predictive & Prescriptive Analytics',
+                        summary: 'Pemanfaatan pemodelan prediktif untuk memproyeksikan skenario masa depan serta analitika preskriptif berbasis optimasi dan simulasi guna merekomendasikan tindakan bisnis terbaik.'
+                    },
+                    {
+                        id: 'ai-4',
+                        week: 'Materi 04',
+                        date: '06 Okt 2026',
+                        title: 'Etika AI & Tata Kelola Data Perusahaan',
+                        summary: 'Prinsip AI yang bertanggung jawab (fairness, transparansi, akuntabilitas), mitigasi bias algoritmik, perlindungan privasi data pelanggan, serta kerangka tata kelola data korporat.'
+                    }
+                ]
+            },
+            {
+                id: 'manajemen-perubahan',
+                isDefault: true,
+                icon: 'refresh-cw',
+                group: 'Manajemen & Bisnis',
+                title: 'Manajemen Perubahan',
+                category: 'Manajemen & Bisnis • Transformasi Organisasi',
+                description: 'Mempelajari kerangka kerja, psikologi organisasi, dan strategi kepemimpinan untuk mengelola transisi individu, tim, serta budaya perusahaan menuju kondisi masa depan yang diharapkan.',
+                notes: [
+                    {
+                        id: 'mp-1',
+                        week: 'Materi 01',
+                        date: '16 Sep 2026',
+                        title: "Model Perubahan Lewin & Kotter's 8-Step",
+                        summary: 'Perbandingan model klasik tiga tahap Kurt Lewin (Unfreeze, Change, Refreeze) dengan delapan langkah akselerasi perubahan John Kotter mulai dari menciptakan urgensi hingga menanamkan perubahan dalam budaya.'
+                    },
+                    {
+                        id: 'mp-2',
+                        week: 'Materi 02',
+                        date: '23 Sep 2026',
+                        title: 'Mengelola Resistensi Terhadap Perubahan',
+                        summary: 'Identifikasi akar penyebab penolakan karyawan terhadap perubahan (ketakutan akan ketidakpastian, kehilangan kendali) serta strategi mengatasinya melalui edukasi, partisipasi aktif, dan dukungan emosional.'
+                    },
+                    {
+                        id: 'mp-3',
+                        week: 'Materi 03',
+                        date: '30 Sep 2026',
+                        title: 'Kepemimpinan Transformasional & Budaya Organisasi',
+                        summary: 'Peran pemimpin sebagai agen perubahan (change agent) dalam menginspirasi visi bersama, memberdayakan tim lintas divisi, serta menyelaraskan nilai dan artefak budaya organisasi.'
+                    },
+                    {
+                        id: 'mp-4',
+                        week: 'Materi 04',
+                        date: '07 Okt 2026',
+                        title: 'Komunikasi Strategis dalam Transformasi Bisnis',
+                        summary: 'Perancangan rencana komunikasi dua arah yang transparan, konsisten, dan empatik di setiap fase transformasi digital maupun restrukturisasi organisasi untuk menjaga kepercayaan pemangku kepentingan.'
+                    }
+                ]
+            },
+            {
+                id: 'sistem-informasi-manajemen',
+                isDefault: true,
+                icon: 'server',
+                group: 'Sistem & Operasi',
+                title: 'Sistem Informasi Manajemen',
+                category: 'Sistem & Operasi • Teknologi Bisnis',
+                description: 'Mengkaji peran strategis sistem informasi, arsitektur perangkat lunak perusahaan, manajemen data, dan keamanan siber dalam meningkatkan efisiensi operasional dan inovasi bisnis.',
+                notes: [
+                    {
+                        id: 'sim-1',
+                        week: 'Materi 01',
+                        date: '17 Sep 2026',
+                        title: 'Peran Strategis Sistem Informasi dalam Bisnis',
+                        summary: 'Interaksi antara manusia, organisasi, dan teknologi dalam menciptakan keunggulan operasional, produk baru, kedekatan dengan pelanggan, serta pengambilan keputusan manajerial yang lebih cepat.'
+                    },
+                    {
+                        id: 'sim-2',
+                        week: 'Materi 02',
+                        date: '24 Sep 2026',
+                        title: 'Enterprise Resource Planning (ERP) & CRM',
+                        summary: 'Integrasi proses bisnis lintas fungsi (keuangan, SDM, produksi) melalui sistem ERP terpusat serta pengelolaan siklus hidup hubungan pelanggan menggunakan Customer Relationship Management (CRM).'
+                    },
+                    {
+                        id: 'sim-3',
+                        week: 'Materi 03',
+                        date: '01 Okt 2026',
+                        title: 'Manajemen Basis Data & Cloud Computing',
+                        summary: 'Konsep basis data relasional (DBMS), data warehousing, serta pemanfaatan layanan komputasi awan (IaaS, PaaS, SaaS) untuk skalabilitas infrastruktur TI dan kolaborasi bisnis modern.'
+                    },
+                    {
+                        id: 'sim-4',
+                        week: 'Materi 04',
+                        date: '08 Okt 2026',
+                        title: 'Keamanan Informasi & Tata Kelola TI',
+                        summary: 'Mitigasi ancaman siber (malware, phishing, kebocoran data), prinsip CIA Triad (Confidentiality, Integrity, Availability), kontrol akses, serta kerangka tata kelola TI (COBIT & ITIL).'
+                    }
+                ]
+            },
+            {
+                id: 'manajemen-rantai-pasok',
+                isDefault: true,
+                icon: 'truck',
+                group: 'Sistem & Operasi',
+                title: 'Manajemen Rantai Pasok',
+                category: 'Sistem & Operasi • Logistik & Operasional',
+                description: 'Mempelajari koordinasi aliran barang, informasi, dan dana secara menyeluruh mulai dari pemasok bahan baku hingga pengiriman produk ke tangan konsumen akhir.',
+                notes: [
+                    {
+                        id: 'mrp-1',
+                        week: 'Materi 01',
+                        date: '18 Sep 2026',
+                        title: 'Perencanaan Permintaan & Manajemen Persediaan (EOQ)',
+                        summary: 'Penyelarasan pasokan dan permintaan untuk mengurangi Bullwhip Effect, perhitungan Economic Order Quantity (EOQ), Safety Stock, dan Reorder Point (ROP) guna mengoptimalkan biaya penyimpanan.'
+                    },
+                    {
+                        id: 'mrp-2',
+                        week: 'Materi 02',
+                        date: '25 Sep 2026',
+                        title: 'Pengadaan Strategis & Hubungan Pemasok',
+                        summary: 'Proses seleksi dan evaluasi kinerja pemasok, strategi single vs multiple sourcing, negosiasi kontrak pengadaan, serta pembangunan kemitraan jangka panjang yang kolaboratif.'
+                    },
+                    {
+                        id: 'mrp-3',
+                        week: 'Materi 03',
+                        date: '02 Okt 2026',
+                        title: 'Logistik, Distribusi & Manajemen Gudang',
+                        summary: 'Desain jaringan distribusi, pemilihan moda transportasi, optimasi rute pengiriman, tata letak gudang (warehousing), serta penerapan cross-docking untuk mempercepat waktu pemenuhan pesanan.'
+                    },
+                    {
+                        id: 'mrp-4',
+                        week: 'Materi 04',
+                        date: '09 Okt 2026',
+                        title: 'Rantai Pasok Berkelanjutan & Digital Supply Chain',
+                        summary: 'Penerapan prinsip Green Supply Chain dan ekonomi sirkular, ketahanan rantai pasok (supply chain resilience), serta adopsi teknologi IoT, RFID, dan blockchain untuk visibilitas real-time.'
+                    }
+                ]
+            }
+        ];
+
+        let subjects = [];
+        let activeSubjectId = null;
+        let currentCategoryFilter = 'all';
+
+        // Muat data dari localStorage
+        function loadSubjects() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    subjects = JSON.parse(saved);
+                } else {
+                    subjects = JSON.parse(JSON.stringify(defaultSubjects));
+                    saveSubjects();
+                }
+            } catch (e) {
+                subjects = JSON.parse(JSON.stringify(defaultSubjects));
+            }
+        }
+
+        function saveSubjects() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(subjects));
+            } catch (e) {
+                console.warn('Gagal menyimpan ke localStorage', e);
+            }
+        }
+
+        function resetToDefaultSubjects() {
+            subjects = JSON.parse(JSON.stringify(defaultSubjects));
+            currentCategoryFilter = 'all';
+            const searchInput = document.getElementById('subject-search');
+            if (searchInput) searchInput.value = '';
+            updateFilterPillsUI();
+            saveSubjects();
+            renderSubjects();
+            showToast('Daftar 8 mata kuliah telah dikembalikan ke pengaturan awal.');
+        }
+
+        function updateCategoryCounts() {
+            const allCount = subjects.length;
+            const manajemenCount = subjects.filter(s => s.group === 'Manajemen & Bisnis').length;
+            const dataCount = subjects.filter(s => s.group === 'Data & AI').length;
+            const sistemCount = subjects.filter(s => s.group === 'Sistem & Operasi').length;
+
+            const elAll = document.getElementById('count-all');
+            const elMan = document.getElementById('count-manajemen');
+            const elData = document.getElementById('count-data');
+            const elSis = document.getElementById('count-sistem');
+
+            if (elAll) elAll.textContent = allCount;
+            if (elMan) elMan.textContent = manajemenCount;
+            if (elData) elData.textContent = dataCount;
+            if (elSis) elSis.textContent = sistemCount;
+        }
+                ]
+            },
+            {
+                id: 'manajemen-strategik',
+                isDefault: true,
+                icon: 'compass',
+                group: 'Manajemen & Bisnis',
+                title: 'Manajemen Strategik',
+                category: 'Manajemen & Bisnis • Strategi Korporat',
+                description: 'Membahas perumusan, implementasi, dan evaluasi keputusan lintas fungsi yang memungkinkan organisasi mencapai keunggulan bersaing berkelanjutan.',
+                notes: [
+                    {
+                        id: 'ms-1',
+                        week: 'Materi 01',
+                        title: "Analisis Lingkungan Eksternal (PESTEL & Porter's Five Forces)",
+                        summary: 'Pemindaian faktor makroekonomi (Politik, Ekonomi, Sosial, Teknologi, Ekologi, Legal) serta analisis lima kekuatan persaingan industri Porter untuk mengukur daya tarik dan profitabilitas industri.'
+                    },
+                    {
+                        id: 'ms-2',
+                        week: 'Materi 02',
+                        title: 'Analisis Internal & RBV (VRIO Framework)',
+                        summary: 'Pendekatan Resource-Based View (RBV) untuk mengidentifikasi kompetensi inti perusahaan menggunakan kerangka VRIO (Valuable, Rare, Inimitable, Organized) guna membangun keunggulan kompetitif.'
+                    },
+                    {
+                        id: 'ms-3',
+                        week: 'Materi 03',
+                        title: 'Formulasi Strategi Tingkat Bisnis & Korporat',
+                        summary: 'Strategi generik Porter (Cost Leadership, Differentiation, Focus) pada tingkat unit bisnis serta strategi diversifikasi, integrasi vertikal, aliansi strategis, dan merger/akuisisi di tingkat korporat.'
+                    },
+                    {
+                        id: 'ms-4',
+                        week: 'Materi 04',
+                        title: 'Implementasi Strategi & Balanced Scorecard',
+                        summary: 'Penerjemahan strategi ke dalam eksekusi operasional melalui penyelarasan struktur organisasi, budaya perusahaan, dan pengukuran kinerja komprehensif berbasis empat perspektif Balanced Scorecard.'
+                    }
+                ]
+            },
+            {
+                id: 'manajemen-keuangan',
+                isDefault: true,
+                icon: 'landmark',
+                group: 'Manajemen & Bisnis',
+                title: 'Manajemen Keuangan',
+                category: 'Manajemen & Bisnis • Keuangan Korporat',
+                description: 'Mempelajari prinsip pengelolaan dana perusahaan yang mencakup keputusan investasi, pendanaan, serta manajemen modal kerja untuk memaksimalkan nilai perusahaan.',
+                notes: [
+                    {
+                        id: 'mk-1',
+                        week: 'Materi 01',
+                        title: 'Nilai Waktu Uang (Time Value of Money)',
+                        summary: 'Konsep fundamental bahwa sejumlah uang saat ini lebih bernilai dibandingkan jumlah yang sama di masa depan; perhitungan Future Value (FV), Present Value (PV), anuitas, dan tingkat bunga efektif.'
+                    },
+                    {
+                        id: 'mk-2',
+                        week: 'Materi 02',
+                        title: 'Analisis Rasio Laporan Keuangan',
+                        summary: 'Evaluasi kesehatan finansial perusahaan melalui rasio likuiditas (Current Ratio), solvabilitas/leverage (DER), aktivitas, profitabilitas (ROA, ROE, NPM), serta analisis DuPont.'
+                    },
+                    {
+                        id: 'mk-3',
+                        week: 'Materi 03',
+                        title: 'Capital Budgeting (NPV, IRR, Payback Period)',
+                        summary: 'Metode penilaian kelayakan proyek investasi jangka panjang menggunakan Net Present Value (NPV), Internal Rate of Return (IRR), Profitability Index (PI), dan Discounted Payback Period.'
+                    },
+                    {
+                        id: 'mk-4',
+                        week: 'Materi 04',
+                        title: 'Struktur Modal & Biaya Modal (WACC)',
+                        summary: 'Penentuan komposisi optimal antara utang dan ekuitas, teori struktur modal Modigliani-Miller, serta perhitungan Weighted Average Cost of Capital (WACC) sebagai tingkat diskonto investasi.'
+                    }
+                ]
+            },
+            {
+                id: 'statistik-bisnis-analitika-data',
+                isDefault: true,
+                icon: 'bar-chart-3',
+                group: 'Data & AI',
+                title: 'Statistik Bisnis dan Analitika Data',
+                category: 'Data & AI • Kuantitatif Bisnis',
+                description: 'Penerapan metode statistik deskriptif maupun inferensial untuk mengolah data empiris, menguji asumsi bisnis, dan mendukung pengambilan keputusan yang akurat.',
+                notes: [
+                    {
+                        id: 'sb-1',
+                        week: 'Materi 01',
+                        title: 'Statistik Deskriptif & Distribusi Probabilitas',
+                        summary: 'Ukuran pemusatan (mean, median, modus) dan penyebaran data (varians, standar deviasi, IQR), serta pemahaman distribusi normal, binomial, dan Poisson dalam konteks operasional bisnis.'
+                    },
+                    {
+                        id: 'sb-2',
+                        week: 'Materi 02',
+                        title: 'Pengujian Hipotesis & Analisis Varians (ANOVA)',
+                        summary: 'Perumusan hipotesis nol dan alternatif, kesalahan Tipe I & II, p-value, uji-t satu/dua sampel, serta One-Way dan Two-Way ANOVA untuk membandingkan rata-rata antar kelompok perlakuan.'
+                    },
+                    {
+                        id: 'sb-3',
+                        week: 'Materi 03',
+                        title: 'Analisis Regresi Linear Sederhana & Berganda',
+                        summary: 'Pemodelan hubungan antara variabel independen dan dependen, interpretasi koefisien regresi, koefisien determinasi (R²), serta uji asumsi klasik (multikolinearitas, heteroskedastisitas).'
+                    },
+                    {
+                        id: 'sb-4',
+                        week: 'Materi 04',
+                        title: 'Peramalan Deret Waktu (Time Series Forecasting)',
+                        summary: 'Dekomposisi komponen tren, musiman, dan siklus; penerapan metode Moving Average, Exponential Smoothing, dan evaluasi akurasi peramalan (MAD, MSE, MAPE) untuk proyeksi penjualan.'
+                    }
+                ]
+            },
+            {
+                id: 'analitika-bisnis-ai-visualisasi',
+                isDefault: true,
+                icon: 'sparkles',
+                group: 'Data & AI',
+                title: 'Analitika Bisnis, Artificial Intelligence dan Visualisasi Data',
+                category: 'Data & AI • Business Intelligence',
+                description: 'Eksplorasi transformasi data mentah menjadi wawasan strategis menggunakan visualisasi data interaktif, machine learning, dan kecerdasan buatan generatif.',
+                notes: [
+                    {
+                        id: 'ai-1',
+                        week: 'Materi 01',
+                        title: 'Dasar Business Intelligence & Data Storytelling',
+                        summary: 'Arsitektur ekosistem Business Intelligence (ETL, Data Warehouse) serta kerangka narasi data (konteks, visual, narasi) untuk mengomunikasikan temuan analitis kepada pemangku kepentingan.'
+                    },
+                    {
+                        id: 'ai-2',
+                        week: 'Materi 02',
+                        title: 'Prinsip Desain Dashboard & Visualisasi Data Efektif',
+                        summary: 'Pemilihan jenis grafik yang tepat sesuai tujuan perbandingan atau distribusi, penerapan hierarki visual, penggunaan warna yang aksesibel, serta penghindaran chartjunk pada dashboard KPI.'
+                    },
+                    {
+                        id: 'ai-3',
+                        week: 'Materi 03',
+                        title: 'Pengenalan Machine Learning untuk Prediksi Bisnis',
+                        summary: 'Konsep Supervised vs Unsupervised Learning dalam kasus bisnis nyata seperti prediksi churn pelanggan (klasifikasi), estimasi permintaan (regresi), dan segmentasi pasar (clustering).'
+                    },
+                    {
+                        id: 'ai-4',
+                        week: 'Materi 04',
+                        title: 'Penerapan Generative AI dalam Pengambilan Keputusan Bisnis',
+                        summary: 'Pemanfaatan Large Language Models (LLM) untuk otomatisasi analisis sentimen pelanggan, sintesis riset pasar, rekayasa prompt analitis, serta tata kelola etika dan privasi data AI.'
+                    }
+                ]
+            }
+        ];
+
+        let subjects = [];
+        let activeSubjectId = null;
+        let currentCategoryFilter = 'all';
+
+        // Muat data dari localStorage
+        function loadSubjects() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    subjects = JSON.parse(saved);
+                } else {
+                    subjects = JSON.parse(JSON.stringify(defaultSubjects));
+                    saveSubjects();
+                }
+            } catch (e) {
+                subjects = JSON.parse(JSON.stringify(defaultSubjects));
+            }
+        }
+
+        function saveSubjects() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(subjects));
+            } catch (e) {
+                console.warn('Gagal menyimpan ke localStorage', e);
+            }
+        }
+
+        function resetToDefaultSubjects() {
+            subjects = JSON.parse(JSON.stringify(defaultSubjects));
+            currentCategoryFilter = 'all';
+            const searchInput = document.getElementById('subject-search');
+            if (searchInput) searchInput.value = '';
+            updateFilterPillsUI();
+            saveSubjects();
+            renderSubjects();
+            showToast('Daftar 5 mata kuliah telah dikembalikan ke pengaturan awal.');
+        }
+
+        function setCategoryFilter(category) {
+            currentCategoryFilter = category;
+            updateFilterPillsUI();
+            renderSubjects();
+        }
+
+        function updateFilterPillsUI() {
+            document.querySelectorAll('.filter-pill').forEach(pill => {
+                const filterVal = pill.getAttribute('data-filter');
+                if (filterVal === currentCategoryFilter) {
+                    pill.classList.remove('bg-slate-100', 'text-slate-600', 'hover:bg-brand-50', 'hover:text-brand-600');
+                    pill.classList.add('bg-brand-500', 'text-white');
+                } else {
+                    pill.classList.remove('bg-brand-500', 'text-white');
+                    pill.classList.add('bg-slate-100', 'text-slate-600', 'hover:bg-brand-50', 'hover:text-brand-600');
+                }
+            });
+        }
+
+        // =====================================================================
+        // NAVIGASI HALAMAN (VIEW SWITCHER)
+        // =====================================================================
+        function switchPage(pageName) {
+            // Sembunyikan semua section
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // Tampilkan section tujuan
+            const target = document.getElementById(`page-${pageName}`);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Update state aktif di Navbar Desktop
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-brand-600', 'font-semibold');
+                link.classList.add('text-slate-600', 'font-medium');
+            });
+
+            const activeNav = document.getElementById(`nav-${pageName}`);
+            if (activeNav) {
+                activeNav.classList.remove('text-slate-600', 'font-medium');
+                activeNav.classList.add('text-brand-600', 'font-semibold');
+            }
+
+            // Scroll ke atas secara halus
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Re-render icons
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            const isHidden = menu.classList.contains('hidden');
+
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                openIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+                openIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        }
+
+        // =====================================================================
+        // RENDER DAFTAR MATA KULIAH (LEARNING SUBJECT)
+        // =====================================================================
+        function renderSubjects() {
+            updateCategoryCounts();
+            const grid = document.getElementById('subjects-grid');
+            const searchInput = document.getElementById('subject-search');
+            const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+            const filtered = subjects.filter(subj => {
+                const matchesCategory = currentCategoryFilter === 'all' || (subj.group === currentCategoryFilter);
+                if (!matchesCategory) return false;
+
+                if (!query) return true;
+                const inTitle = subj.title.toLowerCase().includes(query);
+                const inDesc = subj.description.toLowerCase().includes(query);
+                const inCat = (subj.category || '').toLowerCase().includes(query);
+                const inNotes = subj.notes && subj.notes.some(n =>
+                    n.title.toLowerCase().includes(query) || n.summary.toLowerCase().includes(query)
+                );
+                return inTitle || inDesc || inCat || inNotes;
+            });
+
+            // Hitung total statistik berdasarkan hasil tampilan
+            const totalNotes = filtered.reduce((acc, s) => acc + (s.notes ? s.notes.length : 0), 0);
+            document.getElementById('total-subjects-count').textContent = filtered.length;
+            document.getElementById('total-notes-count').textContent = totalNotes;
+
+            let html = '';
+
+            filtered.forEach((subj) => {
+                const originalIndex = subjects.findIndex(s => s.id === subj.id);
+                const numberBadge = String(originalIndex + 1).padStart(2, '0');
+                const noteCount = subj.notes ? subj.notes.length : 0;
+                const iconName = subj.icon || 'book-open';
+
+                // Preview maksimal 2 topik materi
+                const previewTopics = (subj.notes || []).slice(0, 2).map(n => `
+                    <div class="flex items-center gap-2 text-xs text-slate-600 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>
+                        <span class="truncate">${escapeHtml(n.title)}</span>
+                    </div>
+                `).join('');
+
+                html += `
+                    <article onclick="openSubjectDetailModal('${subj.id}')" class="cursor-pointer group bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-card-hover hover:border-brand-300 transition-all duration-200 p-6 flex flex-col justify-between">
+                        <div>
+                            <!-- Baris Atas: Nomor Urut + Ikon & Jumlah Catatan -->
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-brand-50 text-brand-600 font-display font-extrabold text-sm border border-brand-100 group-hover:bg-brand-500 group-hover:text-white transition-colors">
+                                        ${numberBadge}
+                                    </span>
+                                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-50 text-slate-500 border border-slate-200/70 group-hover:text-brand-600 group-hover:border-brand-200 transition-colors">
+                                        <i data-lucide="${escapeHtml(iconName)}" class="w-4 h-4"></i>
+                                    </span>
+                                </div>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200/70 text-xs font-medium text-slate-600">
+                                    <i data-lucide="file-text" class="w-3.5 h-3.5 text-brand-500"></i>
+                                    <span>${noteCount} Topik</span>
+                                </span>
+                            </div>
+
+                            <!-- Kategori & Judul Mata Kuliah -->
+                            <div class="text-xs font-medium text-brand-600 mb-1">${escapeHtml(subj.category || subj.group || 'Mata Kuliah')}</div>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 group-hover:text-brand-600 transition-colors mb-2.5 leading-snug">
+                                ${escapeHtml(subj.title)}
+                            </h3>
+
+                            <!-- Deskripsi Singkat -->
+                            <p class="text-sm text-slate-500 leading-relaxed mb-5 line-clamp-3">
+                                ${escapeHtml(subj.description)}
+                            </p>
+
+                            <!-- Pratinjau Topik Materi -->
+                            ${previewTopics ? `<div class="space-y-1.5 mb-6">${previewTopics}</div>` : ''}
+                        </div>
+
+                        <!-- Footer Card -->
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-400">Siap dipelajari</span>
+                            <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:translate-x-0.5 transition-transform">
+                                <span>Buka Catatan Kuliah</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                    </article>
+                `;
+            });
+
+            // Tambahkan kartu placeholder "+ Tambah Mata Kuliah Berikutnya"
+            const nextNumber = String(subjects.length + 1).padStart(2, '0');
+            html += `
+                <button onclick="openAddSubjectModal()" class="group rounded-2xl border-2 border-dashed border-slate-200 hover:border-brand-400 bg-white/50 hover:bg-brand-50/40 transition-all duration-200 p-6 flex flex-col items-center justify-center text-center min-h-[310px]">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-100 group-hover:bg-brand-100 text-slate-400 group-hover:text-brand-600 flex items-center justify-center mb-4 transition-colors">
+                        <i data-lucide="plus" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-semibold text-brand-600 mb-1">Slot Mata Kuliah ${nextNumber}</span>
+                    <h3 class="font-display text-base font-bold text-slate-800 group-hover:text-brand-600 transition-colors mb-1.5">
+                        Tambah Mata Kuliah Baru
+                    </h3>
+                    <p class="text-xs text-slate-500 max-w-[230px] leading-relaxed">
+                        Klik untuk menambahkan mata kuliah ke-${subjects.length + 1} beserta catatan materinya.
+                    </p>
+                </button>
+            `;
+
+            grid.innerHTML = html;
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        // =====================================================================
+        // INTERAKSI MODAL DETAIL & CATATAN MATA KULIAH
+        // =====================================================================
+        function openSubjectDetailModal(subjectId) {
+            const subject = subjects.find(s => s.id === subjectId);
+            if (!subject) return;
+
+            activeSubjectId = subjectId;
+            const index = subjects.findIndex(s => s.id === subjectId);
+
+            document.getElementById('modal-subject-code').textContent = String(index + 1).padStart(2, '0');
+            document.getElementById('modal-subject-semester').textContent = subject.category || 'Mata Kuliah';
+            document.getElementById('modal-subject-title').textContent = subject.title;
+            document.getElementById('modal-subject-desc').textContent = subject.description;
+
+            // Tampilkan tombol hapus hanya untuk mata kuliah tambahan (bukan default)
+            const deleteBtn = document.getElementById('delete-subject-btn');
+            if (!subject.isDefault) {
+                deleteBtn.classList.remove('hidden');
+                deleteBtn.classList.add('inline-flex');
+            } else {
+                deleteBtn.classList.add('hidden');
+                deleteBtn.classList.remove('inline-flex');
+            }
+
+            // Reset form tambah catatan
+            document.getElementById('new-note-form').classList.add('hidden');
+
+            renderModalNotes(subject);
+
+            const modal = document.getElementById('subject-detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeSubjectDetailModal() {
+            const modal = document.getElementById('subject-detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+            activeSubjectId = null;
+        }
+
+        function renderModalNotes(subject) {
+            const listEl = document.getElementById('modal-notes-list');
+            const notes = subject.notes || [];
+
+            if (notes.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-200 text-slate-500 text-sm">
+                        Belum ada catatan untuk mata kuliah ini. Klik <strong>"+ Tambah Catatan"</strong> untuk mulai menulis rangkuman.
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = notes.map((note, idx) => `
+                <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200/90 hover:border-brand-200 transition-colors space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-600 text-xs font-semibold">
+                                ${escapeHtml(note.week || `Catatan ${idx + 1}`)}
+                            </span>
+                            ${note.date ? `<span class="text-xs text-slate-400">${escapeHtml(note.date)}</span>` : ''}
+                        </div>
+                        <button onclick="deleteNote('${note.id}')" title="Hapus catatan" class="text-slate-400 hover:text-rose-500 transition-colors p-1">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                    <h5 class="font-display font-bold text-slate-900 text-[15px]">
+                        ${escapeHtml(note.title)}
+                    </h5>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        ${escapeHtml(note.summary)}
+                    </p>
+                </div>
+            `).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function toggleNewNoteForm() {
+            const form = document.getElementById('new-note-form');
+            form.classList.toggle('hidden');
+            if (!form.classList.contains('hidden')) {
+                document.getElementById('note-week-input').focus();
+            }
+        }
+
+        function handleAddNote(event) {
+            event.preventDefault();
+            if (!activeSubjectId) return;
+
+            const subject = subjects.find(s => s.id === activeSubjectId);
+            if (!subject) return;
+
+            const week = document.getElementById('note-week-input').value.trim();
+            const title = document.getElementById('note-title-input').value.trim();
+            const summary = document.getElementById('note-summary-input').value.trim();
+
+            if (!title || !summary) return;
+
+            if (!subject.notes) subject.notes = [];
+            const todayFormatted = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+            subject.notes.push({
+                id: 'note-' + Date.now(),
+                week: week || `Materi ${String(subject.notes.length + 1).padStart(2, '0')}`,
+                date: todayFormatted,
+                title,
+                summary
+            });
+
+            saveSubjects();
+            renderModalNotes(subject);
+            renderSubjects();
+
+            event.target.reset();
+            document.getElementById('new-note-form').classList.add('hidden');
+            showToast('Catatan materi berhasil ditambahkan!');
+        }
+
+        function deleteNote(noteId) {
+            if (!activeSubjectId) return;
+            const subject = subjects.find(s => s.id === activeSubjectId);
+            if (!subject) return;
+
+            subject.notes = subject.notes.filter(n => n.id !== noteId);
+            saveSubjects();
+            renderModalNotes(subject);
+            renderSubjects();
+            showToast('Catatan telah dihapus.');
+        }
+
+        // =====================================================================
+        // INTERAKSI MODAL TAMBAH MATA KULIAH BARU
+        // =====================================================================
+        function openAddSubjectModal() {
+            const modal = document.getElementById('add-subject-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('subject-name-input').focus();
+        }
+
+        function closeAddSubjectModal() {
+            const modal = document.getElementById('add-subject-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleAddSubject(event) {
+            event.preventDefault();
+            const title = document.getElementById('subject-name-input').value.trim();
+            let iconName = 'book-open';
+            if (group === 'Data & AI') iconName = 'cpu';
+            else if (group === 'Sistem & Operasi') iconName = 'layers';
+
+            const todayFormatted = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+
+            const newSubject = {
+                id: 'subj-' + Date.now(),
+                isDefault: false,
+                icon: iconName,
+                group,
+                title,
+                category,
+                description,
+                notes: [
+                    {
+                        id: 'note-' + Date.now(),
+                        week: 'Materi 01',
+                        date: todayFormatted,
+                        title: `Pengantar ${title}`,
+                        summary: `Rangkuman awal dan silabus pembahasan untuk mata kuliah ${title}.`
+                    }
+                ]
+            };
+
+            subjects.push(newSubject);
+            saveSubjects();
+            renderSubjects();
+
+            event.target.reset();
+            closeAddSubjectModal();
+            showToast(`Mata kuliah "${title}" berhasil ditambahkan!`);
+        }
+
+        function deleteCurrentSubject() {
+            if (!activeSubjectId) return;
+            const subject = subjects.find(s => s.id === activeSubjectId);
+            if (!subject || subject.isDefault) return;
+
+            subjects = subjects.filter(s => s.id !== activeSubjectId);
+            saveSubjects();
+            renderSubjects();
+            closeSubjectDetailModal();
+            showToast('Mata kuliah berhasil dihapus.');
+        }
+
+        // =====================================================================
+        // UTILITAS (KONTAK, TOAST, ESCAPE HTML)
+        // =====================================================================
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            event.target.reset();
+            showToast('Terima kasih! Pesan Anda telah terkirim kepada Alycha.');
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3200);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Tutup modal jika klik di area backdrop
+        window.addEventListener('click', (e) => {
+            const detailModal = document.getElementById('subject-detail-modal');
+            const addModal = document.getElementById('add-subject-modal');
+            if (e.target === detailModal) closeSubjectDetailModal();
+            if (e.target === addModal) closeAddSubjectModal();
+        });
+
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSubjects();
+            renderSubjects();
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
