@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning Subject | Alycha Apriliani</title>
+<style>
+:root{--blue:#079fe5;--dark:#111a2e;--muted:#53627a;--pale:#eef8ff;--line:#dcecf7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--dark);background:#f7fbff}
+header{height:82px;background:#fff;border-bottom:1px solid #e7f0f7;display:flex;align-items:center;justify-content:space-between;padding:0 max(6vw,24px);position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:800;color:#078ed0;text-decoration:none}nav{display:flex;gap:30px;align-items:center}nav a{color:#42516a;text-decoration:none;font-size:17px}nav a.active,nav a:hover{color:#078ed0}
+.hero{text-align:center;padding:64px 22px 42px;background:linear-gradient(180deg,#eff9ff,#f7fbff)}
+.pill{display:inline-block;padding:11px 21px;border-radius:30px;background:#dff2ff;color:#078ed0;font-weight:600}
+h1{font-size:clamp(34px,5vw,52px);margin:25px 0 12px;letter-spacing:-1.5px}h1 span{color:var(--blue)}
+.hero p{max-width:760px;margin:0 auto;color:var(--muted);font-size:18px;line-height:1.7}
+main{max-width:1120px;margin:0 auto;padding:25px 24px 80px}
+.intro{display:flex;justify-content:space-between;gap:20px;align-items:end;margin:20px 0 25px}.intro h2{font-size:28px;margin:0 0 8px}.intro p{margin:0;color:var(--muted);line-height:1.6}
+.count{background:#e4f4ff;color:#078ed0;border-radius:14px;padding:10px 15px;font-weight:700;white-space:nowrap}
+.search{width:100%;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:15px;outline:none;margin-bottom:22px}.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #079fe51c}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.course{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 5px 18px #173d5910}
+.course summary{list-style:none;cursor:pointer;padding:21px;display:flex;gap:15px;align-items:center}.course summary::-webkit-details-marker{display:none}
+.num{width:43px;height:43px;flex:0 0 43px;border-radius:13px;background:#e5f5ff;color:#078ed0;display:grid;place-items:center;font-weight:800}
+.course-title{font-weight:750;font-size:17px;line-height:1.35;flex:1}.meta{display:block;font-size:12px;color:#8290a3;font-weight:500;margin-top:5px}
+.chev{color:#078ed0;font-size:20px;transition:transform .2s}details[open] .chev{transform:rotate(180deg)}
+.topics{border-top:1px solid #edf3f8;padding:8px 21px 19px 79px}.topics p{margin:9px 0 8px;color:#66758a;font-size:13px}.topics ul{margin:0;padding-left:18px;color:#42516a;line-height:1.85;font-size:14px}
+.empty{display:none;text-align:center;color:var(--muted);padding:30px}
+footer{text-align:center;padding:25px;color:#8290a3;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:700px){header{height:auto;min-height:72px;padding:16px 20px;align-items:flex-start;gap:15px;flex-direction:column}nav{gap:18px;flex-wrap:wrap}nav a{font-size:15px}.grid{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column}.hero{padding-top:48px}.topics{padding-left:25px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">Alycha.</a>
+<nav aria-label="Navigasi utama">
+<a href="index.html">Beranda</a><a href="#learning" class="active">Learning Subject</a><a href="#learning">Karya</a><a href="#learning">Kontak</a>
+</nav>
+</header>
+<section class="hero">
+<div class="pill">Ruang belajar dan pengembangan diri</div>
+<h1>Learning <span>Subject</span></h1>
+<p>Kumpulan mata kuliah yang sedang saya pelajari, lengkap dengan submateri sebagai catatan dan dokumentasi proses belajar selama perkuliahan.</p>
+</section>
+<main id="learning">
+<div class="intro">
+<div><h2>Mata Kuliah</h2><p>Pilih mata kuliah untuk melihat daftar submaterinya. Klik kartu untuk membuka atau menutup daftar.</p></div>
+<div class="count">8 Mata Kuliah</div>
+</div>
+<input class="search" id="search" type="search" placeholder="Cari mata kuliah atau submateri..." aria-label="Cari mata kuliah atau submateri">
+<div class="grid" id="courses">
+<details class="course"><summary><span class="num">01</span><span class="course-title">Perilaku Konsumen<span class="meta">Memahami proses dan faktor keputusan konsumen</span></span><span class="chev">⌄</span></summary><div class="topics"><p>Submateri pembelajaran</p><ul><li>Konsep dasar perilaku konsumen</li><li>Faktor budaya, sosial, pribadi, dan psikologis</li><li>Motivasi, persepsi, dan sikap konsumen</li><li>Proses pengambilan keputusan pembelian</li><li>Proses pascapembelian dan kepuasan konsumen</li><li>Segmentasi, targeting, dan positioning konsumen</li></ul></div></details>
+<details class="course"><summary><span class="num">02</span><span class="course-title">Manajemen Strategik<span class="meta">Analisis dan perumusan strategi organisasi</span></span><span class="chev">⌄</span></summary><div class="topics"><p>Submateri pembelajaran</p><ul><li>Konsep dan proses manajemen strategik</li><li>Visi, misi, tujuan, dan sasaran perusahaan</li><li>Analisis lingkungan internal dan eksternal</li><li>Analisis SWOT, PESTEL, dan Porter’s Five Forces</li><li>Perumusan dan pemilihan strategi</li><li>Implementasi, evaluasi, dan pengendalian strategi</li></ul></div></details>
+<details class="course"><summary><span class="num">03</span><span class="course-title">Manajemen Keuangan<span class="meta">Pengelolaan dana dan keputusan keuangan</span></span><span class="chev">⌄</span></summary><div class="topics"><p>Submateri pembelajaran</p><ul><li>Konsep dasar dan fungsi manajemen keuangan</li><li>Analisis laporan keuangan dan rasio keuangan</li><li>Nilai waktu uang (time value of money)</li><li>Perencanaan dan penganggaran keuangan</li><li>Keputusan investasi dan capital budgeting</li><li>Keputusan pendanaan dan struktur modal</li><li>Manajemen modal kerja</li></ul></div></details>
+<details class="course"><summary><span class="num">04</span><span class="course-title">Statistik Bisnis dan Analitika Data<span class="meta">Pengolahan data untuk mendukung keputusan bisnis</span></span><span class="chev">⌄</span></summary><div class="topics"><p>Submateri pembelajaran</p><ul><li>Konsep dasar statistik bisnis dan jenis data</li><li>Pengumpulan, penyajian, dan distribusi data</li><li>Ukuran pemusatan dan penyebaran data</li><li>Probabilitas dan distribusi peluang</li><li>Sampling dan distribusi sampling</li><li>Estimasi dan pengujian hipotesis</li><li>Korelasi, regresi, dan interpretasi hasil</li></ul></div></details>
+<details class="course"><summary><span class="num">05</span><span class="course-title">Analitika Bisnis, Artificial Intelligence dan Visualisasi Data<span class="meta">Pemanfaatan data dan AI dalam analisis bisnis</span></span><span class="chev">⌄</span></summary><div class="topics"><p>Submateri pembelajaran</p><ul><li>Pengantar analitika bisnis dan data-driven decision making</li><li>Jenis analitika: deskriptif, diagnostik, prediktif, dan preskriptif</li><li>Dasar-dasar Artificial Intelligence dalam bisnis</li><li>Pengolahan dan persiapan data</li><li>Eksplorasi dan interpretasi data</li><li>Prinsip visualisasi data dan pemilihan grafik</li><li>Pembuatan dashboard dan penyampaian insight</li></ul></div></details>
+<details class="course"><summary><span class="num">06</span><span class="course-title">Manajemen Perubahan<span class="meta">Mengelola proses perubahan dalam organisasi</span></span><span class="chev">⌄</span></summary><div class="topics"><p>Submateri pembelajaran</p><ul><li>Konsep, tujuan, dan jenis perubahan organisasi</li><li>Faktor pendorong perubahan</li><li>Resistensi individu dan organisasi terhadap perubahan</li><li>Model perubahan Lewin dan Kotter</li><li>Peran pemimpin dan komunikasi dalam perubahan</li><li>Budaya organisasi dan adaptasi karyawan</li><li>Evaluasi keberhasilan perubahan</li></ul></div></details>
+<details class="course"><summary><span class="num">07</span><span class="course-title">Sistem Informasi Manajemen<span class="meta">Informasi sebagai pendukung kegiatan manajerial</span></span><span class="chev">⌄</span></summary><div class="topics"><p>Submateri pembelajaran</p><ul><li>Konsep dasar sistem dan informasi</li><li>Komponen dan jenis sistem informasi</li><li>Sistem informasi untuk tingkat operasional, taktis, dan strategis</li><li>Basis data dan pengelolaan informasi</li><li>Sistem informasi fungsional dalam perusahaan</li><li>Keamanan, etika, dan kualitas informasi</li><li>Peran SIM dalam pengambilan keputusan</li></ul></div></details>
+<details class="course"><summary><span class="num">08</span><span class="course-title">Manajemen Rantai Pasok<span class="meta">Mengelola aliran barang, informasi, dan dana</span></span><span class="chev">⌄</span></summary><div class="topics"><p>Submateri pembelajaran</p><ul><li>Konsep dasar supply chain management</li><li>Perencanaan permintaan dan peramalan</li><li>Pengadaan dan hubungan dengan pemasok</li><li>Manajemen persediaan</li><li>Proses produksi dan kapasitas</li><li>Distribusi, transportasi, dan pergudangan</li><li>Koordinasi rantai pasok dan pengukuran kinerja</li></ul></div></details>
+</div>
+<div class="empty" id="empty">Mata kuliah atau submateri tidak ditemukan.</div>
+</main>
+<footer>© 2026 Alycha Apriliani · Learning Subject</footer>
+<script>
+const search=document.getElementById('search'), cards=[...document.querySelectorAll('.course')], empty=document.getElementById('empty');
+search.addEventListener('input',()=>{const q=search.value.toLowerCase().trim();let shown=0;cards.forEach(card=>{const match=card.textContent.toLowerCase().includes(q);card.style.display=match?'':'none';if(match)shown++;});empty.style.display=shown?'none':'block';});
+</script>
+</body>
+</html>
